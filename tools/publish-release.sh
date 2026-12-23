@@ -128,9 +128,12 @@ download_asset() {
 }
 
 upload_asset() {
+    # Release assets upload to the uploads host, not api.github.com: the REST
+    # assets endpoint there returns 404. gh sends the token for github.com
+    # subdomains, so the same credential works.
     "$gh" api -X POST -H "Content-Type: application/octet-stream" \
         --input "$2" \
-        "repos/$repo/releases/$release_id/assets?name=$1" >/dev/null ||
+        "https://uploads.github.com/repos/$repo/releases/$release_id/assets?name=$1" >/dev/null ||
         refuse asset-upload
 }
 

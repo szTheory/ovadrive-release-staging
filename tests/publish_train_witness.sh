@@ -311,6 +311,11 @@ for needle in ACTION RELEASE_ID make_latest 'sha256sum -c' verify-attestation.sh
 done
 grep -Fq '"false"' "$publish" || fail "the publish script lacks the string false"
 grep -Fq '"true"' "$publish" || fail "the publish script lacks the string true"
+# Release assets upload to the uploads host; the api.github.com path 404s, and
+# the stub below matches any host, so only this assertion catches a regression.
+grep -Fq 'https://uploads.github.com/repos/' "$publish" ||
+    fail "the publish upload does not target the uploads host"
+pass publish-train-upload-host
 pass publish-train-no-create
 
 # --- workflow lint planted controls -------------------------------------

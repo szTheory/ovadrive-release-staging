@@ -615,6 +615,7 @@ publish-train-lint-publish-no-create
 publish-train-lint-verify-published-capture
 publish-train-no-create
 publish-train-prerelease
+publish-train-upload-host
 quiet-runner-reached
 quiet-runner-wrong-result
 r0 ignores destination writes and reads as zero
