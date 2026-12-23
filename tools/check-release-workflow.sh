@@ -289,13 +289,15 @@ if not promote_needs or "verify-published" not in promote_needs.group(1):
     fail("promote-needs")
 
 # --- The publish and promote jobs adopt the release environment, and only they
-# may hold contents: write.
+# may hold contents: write -- except resolve, which needs push access to read a
+# draft release, a scope GitHub does not expose read-only.
 for name in ("publish", "promote"):
     job = jobs.get(name)
     if not re.search(r"^    environment:\s*release\s*$", job, re.M):
         fail("publish-environment")
 for name, job in jobs.items():
     if "contents: write" in job_permissions(job) and name not in (
+        "resolve",
         "publish",
         "promote",
     ):

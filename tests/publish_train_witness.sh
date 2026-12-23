@@ -374,7 +374,13 @@ elif mode == "promote-needs":
 elif mode == "publish-environment":
     sub(release, "    environment: release\n", "")
 elif mode == "contents-write":
-    sub(release, "      contents: write\n", "")
+    # Remove every contents: write, so the publish/promote requirement fails.
+    # (Removing only the first would now hit resolve, which is allowed to hold
+    # it for draft visibility, and the lint would correctly accept that tree.)
+    text = read(release)
+    if "      contents: write\n" not in text:
+        raise SystemExit("missing: contents: write")
+    write(release, text.replace("      contents: write\n", ""))
 elif mode == "promote-dry-run":
     sub(release,
         "    if: needs.resolve.outputs.proceed == 'true' && "
