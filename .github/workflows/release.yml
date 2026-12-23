@@ -45,6 +45,10 @@ jobs:
   resolve:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    # A draft release is only returned to a token with push access.
+    permissions:
+      contents: write
+      actions: read
     outputs:
       proceed: ${{ steps.resolve.outputs.proceed }}
       tag: ${{ steps.resolve.outputs.tag }}
