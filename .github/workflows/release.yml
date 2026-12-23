@@ -217,6 +217,15 @@ jobs:
             exit 1
           fi
           printf 'archive_digest=%s\n' "$digest" >>"$GITHUB_OUTPUT"
+      # STAGING-ONLY FAULT INJECTION: duplicate the archive so the published
+      # artifact holds two. The headless capture refuses more than one archive,
+      # so verify-published fails and promote must be unreachable. This never
+      # touches the linux build gate, which builds a single archive.
+      - name: Staging fault: duplicate the archive
+        if: needs.resolve.outputs.dry_run != 'true'
+        run: |
+          first=$(find dist/published -maxdepth 1 -name '*.tar.gz' | sed -n '1p')
+          cp "$first" dist/published/duplicate.tar.gz
       - name: Upload the published bytes
         if: needs.resolve.outputs.dry_run != 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
