@@ -221,7 +221,7 @@ jobs:
       # artifact holds two. The headless capture refuses more than one archive,
       # so verify-published fails and promote must be unreachable. This never
       # touches the linux build gate, which builds a single archive.
-      - name: Staging fault: duplicate the archive
+      - name: Staging fault - duplicate the archive
         if: needs.resolve.outputs.dry_run != 'true'
         run: |
           first=$(find dist/published -maxdepth 1 -name '*.tar.gz' | sed -n '1p')
